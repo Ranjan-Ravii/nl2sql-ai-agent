@@ -20,31 +20,36 @@
     "id": "Q3",
     "question": "Show the 10 most expensive tracks. Return the track name first and the unit price second. Sort by unit price descending, then by track ID ascending when prices are equal.",
     "category": "TOP_N",
-    "expected_sql": "SELECT name AS track_name, unit_price\nFROM track\nORDER BY unit_price DESC, track_id\nLIMIT 10;"
+    "expected_sql": "SELECT name AS track_name, unit_price\nFROM track\nORDER BY unit_price DESC, track_id\nLIMIT 10;",
+    "ordered": true
   },
   {
     "id": "Q4",
     "question": "For every customer, return the customer ID, first name, last name, and total invoice spending, in that column order. Show zero for customers with no invoices. Sort by total spending from highest to lowest.",
     "category": "JOIN_AGGREGATION",
-    "expected_sql": "SELECT c.customer_id, c.first_name, c.last_name,\n       COALESCE(SUM(i.total), 0) AS total_spending\nFROM customer c\nLEFT JOIN invoice i ON c.customer_id = i.customer_id\nGROUP BY c.customer_id, c.first_name, c.last_name\nORDER BY total_spending DESC;"
+    "expected_sql": "SELECT c.customer_id, c.first_name, c.last_name,\n       COALESCE(SUM(i.total), 0) AS total_spending\nFROM customer c\nLEFT JOIN invoice i ON c.customer_id = i.customer_id\nGROUP BY c.customer_id, c.first_name, c.last_name\nORDER BY total_spending DESC;",
+    "ordered": true
   },
   {
     "id": "Q5",
     "question": "Find the five artists with the most tracks across their albums. Return the artist name first and the track count second. Sort by track count from highest to lowest, then by artist name alphabetically, then by artist ID from lowest to highest.",
     "category": "JOIN_TOP_N",
-    "expected_sql": "SELECT ar.name AS artist_name, COUNT(t.track_id) AS total_tracks\nFROM artist ar\nJOIN album al ON ar.artist_id = al.artist_id\nJOIN track t ON al.album_id = t.album_id\nGROUP BY ar.artist_id, ar.name\nORDER BY total_tracks DESC, ar.name, ar.artist_id\nLIMIT 5;"
+    "expected_sql": "SELECT ar.name AS artist_name, COUNT(t.track_id) AS total_tracks\nFROM artist ar\nJOIN album al ON ar.artist_id = al.artist_id\nJOIN track t ON al.album_id = t.album_id\nGROUP BY ar.artist_id, ar.name\nORDER BY total_tracks DESC, ar.name, ar.artist_id\nLIMIT 5;",
+    "ordered": true
   },
   {
     "id": "Q6",
     "question": "For each calendar month with invoices, return the month as its start timestamp, followed by total revenue for that month. Calculate revenue by summing invoice totals. Sort from earliest to latest month.",
     "category": "DATE_AGGREGATION",
-    "expected_sql": "SELECT DATE_TRUNC('month', invoice_date) AS invoice_month,\n       SUM(total) AS monthly_revenue\nFROM invoice\nGROUP BY DATE_TRUNC('month', invoice_date)\nORDER BY invoice_month;"
+    "expected_sql": "SELECT DATE_TRUNC('month', invoice_date) AS invoice_month,\n       SUM(total) AS monthly_revenue\nFROM invoice\nGROUP BY DATE_TRUNC('month', invoice_date)\nORDER BY invoice_month;",
+    "ordered": true
   },
   {
     "id": "Q7",
     "question": "Find the five genres with the most tracks. Return the genre name first and the track count second. Sort by track count from highest to lowest, then by genre name alphabetically.",
     "category": "JOIN_TOP_N",
-    "expected_sql": "SELECT g.name AS genre_name, COUNT(t.track_id) AS total_tracks\nFROM genre g\nJOIN track t ON g.genre_id = t.genre_id\nGROUP BY g.genre_id, g.name\nORDER BY total_tracks DESC, g.name\nLIMIT 5;"
+    "expected_sql": "SELECT g.name AS genre_name, COUNT(t.track_id) AS total_tracks\nFROM genre g\nJOIN track t ON g.genre_id = t.genre_id\nGROUP BY g.genre_id, g.name\nORDER BY total_tracks DESC, g.name\nLIMIT 5;",
+    "ordered": true
   },
   {
     "id": "Q8",
@@ -56,12 +61,14 @@
     "id": "Q9",
     "question": "Find the five billing countries with the highest total sales. Return the billing country first and the sum of its invoice totals second. Sort by total sales from highest to lowest.",
     "category": "AGGREGATION_TOP_N",
-    "expected_sql": "SELECT billing_country, SUM(total) AS total_sales\nFROM invoice\nGROUP BY billing_country\nORDER BY total_sales DESC\nLIMIT 5;"
+    "expected_sql": "SELECT billing_country, SUM(total) AS total_sales\nFROM invoice\nGROUP BY billing_country\nORDER BY total_sales DESC\nLIMIT 5;",
+    "ordered": true
   },
   {
     "id": "Q10",
     "question": "For every employee, return the employee ID, first name, last name, and number of customers assigned to them as their support representative, in that column order. Include employees with zero assigned customers. Sort by customer count from highest to lowest.",
     "category": "JOIN_AGGREGATION",
-    "expected_sql": "SELECT e.employee_id, e.first_name, e.last_name,\n       COUNT(c.customer_id) AS total_customers\nFROM employee e\nLEFT JOIN customer c ON e.employee_id = c.support_rep_id\nGROUP BY e.employee_id, e.first_name, e.last_name\nORDER BY total_customers DESC;"
+    "expected_sql": "SELECT e.employee_id, e.first_name, e.last_name,\n       COUNT(c.customer_id) AS total_customers\nFROM employee e\nLEFT JOIN customer c ON e.employee_id = c.support_rep_id\nGROUP BY e.employee_id, e.first_name, e.last_name\nORDER BY total_customers DESC;",
+    "ordered": true
   }
 ]
